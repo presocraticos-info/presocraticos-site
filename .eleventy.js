@@ -1,7 +1,6 @@
 const { DateTime } = require("luxon");
 const CleanCSS = require("clean-css");
 const UglifyJS = require("uglify-es");
-const htmlmin = require("html-minifier");
 const svgContents = require("eleventy-plugin-svg-contents");
 const mdIterator = require('markdown-it-for-inline');
 const embedEverything = require("eleventy-plugin-embed-everything");
@@ -179,9 +178,11 @@ module.exports = function(eleventyConfig) {
     });
 
     // Minify HTML output
-    eleventyConfig.addTransform("htmlmin", function(content, outputPath) {
-        if (outputPath.indexOf(".html") > -1) {
-            let minified = htmlmin.minify(content, {
+    // html-minifier >= 5 is ESM-only and async, so load it with import()
+    eleventyConfig.addTransform("htmlmin", async function(content, outputPath) {
+        if (outputPath && outputPath.indexOf(".html") > -1) {
+            const { minify } = await import("html-minifier");
+            let minified = await minify(content, {
                 useShortDoctype: true,
                 removeComments: true,
                 collapseWhitespace: true
