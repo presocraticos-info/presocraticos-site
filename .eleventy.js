@@ -6,7 +6,7 @@ const mdIterator = require('markdown-it-for-inline');
 const embedEverything = require("eleventy-plugin-embed-everything");
 const pluginTOC = require('eleventy-plugin-nesting-toc');
 const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
-const Image = require("@11ty/eleventy-img");
+const { default: Image } = require("@11ty/eleventy-img"); // v7 é ESM
 const bibImport = require("./filters/bibImport.js");
 const bibPerYear = require("./filters/bibPerYear.js");
 

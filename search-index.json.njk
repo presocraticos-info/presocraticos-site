@@ -1,5 +1,7 @@
 ---
 permalink: /search-index.json
+eleventyImport:
+  collections: ["results"]
 ---
 {{ collections.results | search | dump | safe  }}
 

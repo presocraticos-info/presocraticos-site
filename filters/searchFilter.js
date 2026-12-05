@@ -13,7 +13,7 @@ module.exports = function (collection) {
   collection.forEach((page) => {
     index.addDoc({
       id: page.url,
-      title: page.template.frontMatter.data.title,
+      title: page.data.title,
       content: squash(page.templateContent),
     });
   });
