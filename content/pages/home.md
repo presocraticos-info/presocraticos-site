@@ -17,5 +17,5 @@ Esperamos que encuentres nuestro sitio útil e inspirador en tu jornada de estud
 
 Editores:
 
-- Bruno Loureiro Conte, Pontifícia Universidade Católica de São Paulo
-- Liliana Carolina Sánchez Castro, Universidad de Antioquia
+- Bruno Loureiro Conte, Universidade Estadual do Ceará, Pontifícia Universidade Católica de São Paulo
+- Liliana Carolina Sánchez Castro, Universidad Nacional de Colombia
