@@ -2,6 +2,12 @@ const Cite = require('citation-js');
 const Autolinker = require('autolinker');
 const fs =require('fs');
 
+const emojis = { 
+    book: "📚", 
+//    chapter: "📖", 
+//    "article-journal": "📄" 
+};
+
 /**
  * Load BibTeX references as objects
  *
@@ -23,45 +29,50 @@ module.exports = async function(file, minyear, maxyear) {
     // Parse bibtex string
     const input = await Cite.inputAsync(content);
 
-    // Citation.js required unique IDs, so make sure they're unique.
-    // I've always used "src" as ID, showing my BibTex incompetence.
-    input.map(e => e.id = bibtexCounter++);
+    input.forEach(e => e.id = String(bibtexCounter++));
 
-    selection = input.filter(function(e) {
-        if (! ('issued' in e && 'date-parts' in e.issued)) {
-            throw new Error(e.title + " has no date");
+    const selection = input.filter(function(e) {
+        if (!('issued' in e && 'date-parts' in e.issued)) {
+            throw new Error(`${e.title || 'Item sem título'} não possui data.`);
         }
-
         let y = e.issued['date-parts'][0][0];
-
-        return ((maxyear === undefined &&
-                 y >= minyear) ||
-                (maxyear !== undefined &&
-                 y >= minyear &&
-                 y <= maxyear));
+        return (maxyear === undefined && y >= minyear) || (maxyear !== undefined && y >= minyear && y <= maxyear);
     });
 
-    // Put in Cite object and get HTML out of it!
-    const data = new Cite(selection);
-    const html = data.format('bibliography', {
-        format: 'html',
-        template: 'apa',
-        lang: 'pt'
-    });
+    const itemsHtml = selection.map(item => {
+        const singleCite = new Cite(item);
+        let htmlBib = singleCite.format('bibliography', {
+            format: 'html',
+            template: 'apa',
+            lang: 'pt-BR' // Se 'pt-BR' falhar no legado, volte para 'pt' ou 'en-US'
+        });
+
+        htmlBib = Autolinker.link(htmlBib, {
+            newWindow: true,
+            email: false,
+            phone: false,
+            stripPrefix: false,
+            stripTrailingSlash: false,
+            className: "no-underline",
+            replaceFn: function(match) {
+                const tag = match.buildTag();
+                tag.setInnerHtml("↗️");
+                return tag;
+            }
+        });
+
+        const emoji = emojis[item.type] ?? "";
+
+        const html = `
+            <div class="relative">
+              ${emoji ? `<span class="absolute top-0 select-none" style="left: -2rem;">${emoji}</span>` : ""}
+              <div>${htmlBib}</div>
+            </div>
+`;
 
 
-    // Convert all links in the output HTML to actual <a> tags
-    return Autolinker.link(html, {
-        newWindow: true,
-        email: false,
-        phone: false,
-        stripPrefix: false,
-        stripTrailingSlash: false,
-        className: "no-underline",
-        replaceFn: function(match) {
-            var tag = match.buildTag();
-            tag.setInnerHtml("↗️");
-            return tag;
-        }
+        return html;
     });
+
+    return itemsHtml.join('\n');
 };
