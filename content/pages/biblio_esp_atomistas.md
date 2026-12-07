@@ -7,6 +7,6 @@ permalink: /biblio/estudios-especificos/atomistas/index.html
 eleventyNavigation:
   key: atomistas
   parent: especificos
-  order: 68
+  order: 74
   title: Leucipo, Demócrito y los atomistas
 ---
