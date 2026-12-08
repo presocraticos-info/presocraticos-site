@@ -7,6 +7,6 @@ permalink: /biblio/estudios-especificos/anaxagoras/index.html
 eleventyNavigation:
   key: anaxagoras
   parent: especificos
-  order: 32
+  order: 72
   title: Anaxágoras
 ---

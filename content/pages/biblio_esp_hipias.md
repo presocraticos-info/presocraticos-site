@@ -7,6 +7,6 @@ permalink: /biblio/estudios-especificos/hipias/index.html
 eleventyNavigation:
   key: hipias
   parent: especificos
-  order: 86
+  order: 81
   title: Hipias
 ---
