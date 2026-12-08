@@ -8,6 +8,19 @@ const emojis = {
 //    "article-journal": "📄" 
 };
 
+function getFirstAuthor(entry) {
+    const author = entry.author?.[0];
+    if (!author) return '';
+    return (author.family || author.literal || '').toLowerCase();
+}
+
+function getYear(entry) {
+    // In CSL-JSON, the year is stored at issued['date-parts'][0][0]
+    const year = entry.issued?.['date-parts']?.[0]?.[0];
+    return Number(year) || 0; // entries without a year go to the end
+}
+
+
 /**
  * Load BibTeX references as objects
  *
@@ -31,7 +44,18 @@ module.exports = async function(file, minyear, maxyear) {
 
     input.forEach(e => e.id = String(bibtexCounter++));
 
-    const selection = input.filter(function(e) {
+    sortedInput = input.sort((a, b) => {
+        // 1. Primary sort: author (A -> Z)
+        const authorComparison = getFirstAuthor(a).localeCompare(getFirstAuthor(b));
+        if (authorComparison !== 0) {
+            return authorComparison;
+        }
+
+        // 2. Secondary sort: year (newest -> oldest)
+        return getYear(b) - getYear(a);
+    });
+
+    const selection = sortedInput.filter(function(e) {
         if (!('issued' in e && 'date-parts' in e.issued)) {
             throw new Error(`${e.title || 'Item sem título'} não possui data.`);
         }
