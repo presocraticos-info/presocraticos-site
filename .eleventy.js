@@ -9,6 +9,7 @@ const eleventyNavigationPlugin = require("@11ty/eleventy-navigation");
 const { default: Image } = require("@11ty/eleventy-img"); // v7 é ESM
 const bibImport = require("./filters/bibImport.js");
 const bibPerYear = require("./filters/bibPerYear.js");
+const bibFileDate = require("./filters/bibFileDate.js");
 
 
 module.exports = function(eleventyConfig) {
@@ -20,6 +21,11 @@ module.exports = function(eleventyConfig) {
     eleventyConfig.addAsyncShortcode(
         "bibperyear",
         bibPerYear
+    );
+
+    eleventyConfig.addFilter(
+        "bibfileDate",
+        bibFileDate
     );
 
     eleventyConfig.addPlugin(svgContents);

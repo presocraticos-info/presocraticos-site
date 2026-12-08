@@ -7,10 +7,10 @@ section: page
     {% if site.enableEditButton == true or site.enableDatestamp == true %}
     <div class="flex mt-4 justify-end mr-1">
         {% if site.enableDatestamp == true %}
-        <div class="inline-block w-auto text-xs text-gray-500 pt-1 pb-1 pl-3 mr-2 rounded ">Updated <time datetime="{{ page.date | machineDate }}">{{ page.date | readableDate }}</time></div>
+        <div class="inline-block w-auto text-xs text-gray-500 pt-1 pb-1 pl-3 mr-2 rounded ">Updated {% if bibliofile %}<time datetime="{{ bibliofile | bibfileDate | machineDate }}">{{ bibliofile | bibfileDate | readableDate }}</time>{% else %}<time datetime="{{ page.date | machineDate }}">{{ page.date | readableDate }}</time>{% endif %}</div>
         {% endif %}
         {% if site.enableEditButton == true %}
-        <div class="inline-block w-auto text-xs  text-gray-500 hover:bg-gray-200 pt-1 pr-4 pb-1 pl-3 rounded "><a target="_blank" rel="noopener" rel="noreferrer" href="{{ site.githubUrl }}/edit/{{ site.githubBranch }}/{{ page.inputPath }}">Edit</a></div>
+        <div class="inline-block w-auto text-xs  text-gray-500 hover:bg-gray-200 pt-1 pr-4 pb-1 pl-3 rounded "><a target="_blank" rel="noopener" rel="noreferrer" href="{{ site.githubUrl }}/edit/{{ site.githubBranch }}/{% if bibliofile %}content/bib/{{ bibliofile }}{% else %}{{ page.inputPath }}{% endif %}">Edit</a></div>
         {% endif %}
     </div>
     {% endif %}
@@ -30,10 +30,10 @@ section: page
                     {% if site.enableEditButton == true or site.enableDatestamp == true %}
                         <div class="flex mt-4 justify-end mr-1">
                         {% if site.enableDatestamp == true %}
-                            <div class="inline-block w-auto text-xs text-gray-500 pt-1 pb-1 pl-3 mr-2 rounded ">Updated <time datetime="{{ page.date | machineDate }}">{{ page.date | readableDate }}</time></div>
+                            <div class="inline-block w-auto text-xs text-gray-500 pt-1 pb-1 pl-3 mr-2 rounded ">Updated {% if bibliofile %}<time datetime="{{ biblioFile | bibFileDate | machineDate }}">{{ bibliofile | bibFileDate | readableDate }}</time>{% else %}<time datetime="{{ page.date | machineDate }}">{{ page.date | readableDate }}</time>{% endif %}</div>
                         {% endif %}
                         {% if site.enableEditButton == true %}
-                            <div class="inline-block w-auto text-xs  text-gray-500 hover:bg-gray-200 pt-1 pr-4 pb-1 pl-3 rounded "><a class="text-gray-500 no-underline font-normal !important" target="_blank" href="{{ site.githubUrl }}/edit/{{ site.githubBranch }}/{{ page.inputPath }}">Edit</a></div>
+                            <div class="inline-block w-auto text-xs  text-gray-500 hover:bg-gray-200 pt-1 pr-4 pb-1 pl-3 rounded "><a class="text-gray-500 no-underline font-normal !important" target="_blank" href="{{ site.githubUrl }}/edit/{{ site.githubBranch }}/{% if bibliofile %}content/bib/{{ bibliofile }}{% else %}{{ page.inputPath }}{% endif %}">Edit</a></div>
                         {% endif %}
                         </div>
                     {% endif %}
